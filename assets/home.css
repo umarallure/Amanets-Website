@@ -19,6 +19,10 @@
 .hdrop-btn[aria-expanded="true"] + .hdrop-menu { display: grid; }
 .hdrop-menu a { padding: 0 12px; min-height: 44px; font-weight: 500; }
 .hdrop-menu a:hover { background: #f5f5f5; }
+/* roles we are pushing right now */
+.hdrop-menu .is-hot { justify-content: space-between; gap: 14px; color: #111; font-weight: 700; }
+.hot { display: inline-flex; flex: none; align-items: center; gap: 4px; padding: 3px 9px 3px 6px; border-radius: 99px; background: #d71920; color: #fff; font-size: 12px; font-style: normal; font-weight: 700; line-height: 1.4; }
+.hot i { font-style: normal; }
 .hburger { display: grid; place-content: center; gap: 5px; width: 44px; height: 44px; padding: 0; border: 1px solid #e7e7e7; border-radius: 4px; background: #fff; }
 .hburger i { display: block; width: 20px; height: 2px; background: #111; transition: transform .2s var(--ease-out), opacity .2s; }
 .hburger[aria-expanded="true"] i:nth-child(1) { transform: translateY(7px) rotate(45deg); }
@@ -32,12 +36,14 @@
     position: absolute; top: 100%; left: 0; right: 0; z-index: 25; display: none; flex-direction: column; align-items: stretch; gap: 0;
     padding: 8px var(--gutter) 18px; background: #fff; border-top: 1px solid #e7e7e7; box-shadow: 0 24px 40px rgba(0,0,0,.35);
   }
-  .hnav.open { display: flex; }
+  .hnav.open { display: flex; max-height: calc(100vh - 78px); max-height: calc(100dvh - 78px); overflow-y: auto; overscroll-behavior: contain; }
+  .hnav > * { flex-shrink: 0; }
   .hnav a, .hdrop-btn { width: 100%; min-height: 52px; padding: 0; border-bottom: 1px solid #efefef; font-size: 17px; justify-content: space-between; }
   .hdrop-menu { position: static; display: grid; min-width: 0; padding: 0 0 0 14px; border: 0; box-shadow: none; background: none; }
   .hdrop-btn { pointer-events: none; color: #777; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; min-height: 44px; }
   .hdrop-btn svg { display: none; }
   .hdrop-menu a { padding: 0; }
+  .hdrop-menu .is-hot { gap: 10px; padding-block: 6px; font-size: 16px; line-height: 1.25; white-space: normal; }
   .bar .bar-cta { display: inline-flex; }
 }
 @media (max-width: 520px) { .bar .bar-cta { display: none; } }
