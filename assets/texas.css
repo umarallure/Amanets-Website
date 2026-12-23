@@ -56,8 +56,8 @@
 
 /* ── Closing ─────────────────────────────────────────── */
 .tx-closing { position: relative; display: grid; align-content: start; min-height: min(86vh, 760px); overflow: hidden; background: #090909; }
-.tx-closing img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 40% 30%; }
-.tx-closing::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(9,9,9,.88) 0%, rgba(9,9,9,.62) 36%, rgba(9,9,9,0) 66%); }
+.tx-closing img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+.tx-closing::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(9,9,9,.94) 0%, rgba(9,9,9,.8) 30%, rgba(9,9,9,.12) 56%, rgba(9,9,9,.12) 100%); }
 .tx-closing-in { position: relative; z-index: 1; display: grid; justify-items: start; gap: 24px; width: 100%; max-width: calc(var(--max) + var(--gutter) * 2); margin: 0 auto; padding: clamp(44px, 7vw, 84px) var(--gutter) 0; }
 .tx-closing h2 { max-width: 14em; font-size: clamp(2.1rem, 6vw, 4rem); font-weight: 700; line-height: 1.02; letter-spacing: -.035em; text-wrap: balance; }
 
@@ -114,3 +114,8 @@
 .foot .foot-social { margin-left: auto; }
 @media (max-width: 899px) { .tx .foot { display: flex; flex-wrap: wrap; } .tx .foot-links { width: 100%; } }
 @media (max-width: 599px) { .foot .foot-social { width: 100%; margin-top: 14px; } }
+@media (min-width: 700px) { .tx-closing::after { background: linear-gradient(90deg, rgba(9,9,9,.94) 0%, rgba(9,9,9,.78) 38%, rgba(9,9,9,.08) 72%); } }
+@media (max-width: 699px) { /* the photo starts lower, so his face stays clear of the heading */
+  .tx-closing img { top: 17%; height: 83%; object-position: 60% 30%; }
+  .tx-closing::after { background: linear-gradient(180deg, #090909 17%, rgba(9,9,9,.5) 29%, rgba(9,9,9,0) 42%); }
+}

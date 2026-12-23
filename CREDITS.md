@@ -55,4 +55,5 @@ Pexels photos are under the [Pexels License](https://www.pexels.com/license/) (f
 | `tx-floor-*` | [Pexels photo 7709179](https://www.pexels.com/photo/7709179/) |
 | `tx-flag-*` | [Unsplash photo 1641766008615](https://images.unsplash.com/photo-1641766008615-81d04229459e) |
 | `tx-team-*` | [Pexels photo 8867382](https://www.pexels.com/photo/8867382/) |
-| `tx-sky-*` | [Unsplash photo 1609704001758](https://images.unsplash.com/photo-1609704001758-682c89a4d8b3) |
+| `tx-closing-1800` | [Pexels photo 8867431](https://www.pexels.com/photo/8867431/) |
+| `tx-closing-phone-900` | [Pexels photo 8867433](https://www.pexels.com/photo/8867433/) |
