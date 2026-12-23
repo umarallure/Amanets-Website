@@ -1,13 +1,13 @@
 /* San Antonio, Texas (/texas). Builds on referral.css: only the hero with its short form, the pay section and the
-   closing photo are its own. Black, white and red, with classic Texas photos (credits in CREDITS.md). */
+   closing photo are its own. Black, white and red, with Texas flags and agents on headsets (credits in CREDITS.md). */
 .tx .lang-switch[hidden] { display: none; }
 .tx .bar .bar-cta { display: inline-flex; } /* no language switch here, so the button fits on phones too */
 .tx .sheet-tools { justify-content: flex-end; }
 
-/* ── Hero: the longhorn stays clear; the form crosses the photo's lower edge ── */
-.tx-stage .hero-photo img { object-position: 78% 62%; }
-.tx-stage::after { background: linear-gradient(180deg, rgba(9,9,9,.8) 0%, rgba(9,9,9,.62) 48%, rgba(9,9,9,0) 70%, rgba(9,9,9,.75) 100%) !important; }
-.tx-hero { display: grid; justify-items: start; align-content: start; gap: 18px; max-width: 1292px; margin: 0 auto; padding: 28px var(--gutter) 290px; }
+/* ── Hero: an agent in front of the Texas flag; the form crosses the photo's lower edge ── */
+.tx-stage .hero-photo img { object-position: 50% 100%; transform: none; } /* the picture is composed to fit, so no zoom */
+.tx-stage::after { background: linear-gradient(180deg, rgba(9,9,9,.86) 0%, rgba(9,9,9,.76) 42%, rgba(9,9,9,0) 62%) !important; }
+.tx-hero { display: grid; justify-items: start; align-content: start; gap: 18px; max-width: 1292px; margin: 0 auto; padding: 28px var(--gutter) 400px; }
 .tx-stage .hero-eyebrow { display: inline-flex; align-items: center; }
 .tx-hero h1 { max-width: 11em; font-size: clamp(2.5rem, 10.6vw, 3.4rem); font-weight: 700; line-height: 1.02; letter-spacing: -.035em; text-wrap: balance; }
 .tx-hero h1 span { color: #ff5a60; }
@@ -34,8 +34,8 @@
   .tx-form .btn { grid-column: 1 / -1; }
 }
 @media (min-width: 900px) {
-  .tx-stage .hero-photo img { object-position: 50% 58%; }
-  .tx-stage::after { background: linear-gradient(90deg, rgba(9,9,9,.88) 0%, rgba(9,9,9,.6) 36%, rgba(9,9,9,0) 64%), linear-gradient(0deg, rgba(9,9,9,.7) 0%, rgba(9,9,9,0) 24%) !important; }
+  .tx-stage .hero-photo img { object-position: 50% 78%; }
+  .tx-stage::after { background: linear-gradient(90deg, rgba(9,9,9,.92) 0%, rgba(9,9,9,.78) 34%, rgba(9,9,9,0) 62%), linear-gradient(0deg, rgba(9,9,9,.7) 0%, rgba(9,9,9,0) 24%) !important; }
   .tx-hero { min-height: min(calc(100vh - 170px), 700px); align-content: center; gap: 22px; padding-block: 40px 130px; }
   .tx-hero h1 { max-width: 9.4em; font-size: clamp(3.2rem, 5.1vw, 5rem); }
   .tx-start { margin-top: -96px; }
@@ -70,7 +70,11 @@
 
 /* ── Closing ─────────────────────────────────────────── */
 .tx-closing { position: relative; display: grid; align-items: end; min-height: min(86vh, 760px); overflow: hidden; background: #090909; }
-.tx-closing img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.tx-closing img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 40% 30%; }
 .tx-closing::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(9,9,9,.94) 0%, rgba(9,9,9,.6) 34%, rgba(9,9,9,0) 68%); }
 .tx-closing-in { position: relative; z-index: 1; display: grid; justify-items: start; gap: 24px; width: 100%; max-width: calc(var(--max) + var(--gutter) * 2); margin: 0 auto; padding: 0 var(--gutter) clamp(44px, 7vw, 84px); }
 .tx-closing h2 { max-width: 14em; font-size: clamp(2.1rem, 6vw, 4rem); font-weight: 700; line-height: 1.02; letter-spacing: -.035em; text-wrap: balance; }
+
+/* keep the faces clear of the tile titles */
+.tx .merida-lead .m-photo img { object-position: 50% 58%; }
+.tx .merida-uni .m-photo img { object-position: 50% 42%; }

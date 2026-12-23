@@ -45,13 +45,14 @@ The Kosovo developers page (/developers) uses these stock photos (none show name
 | `dev-hills-*` | [Unsplash photo 1597428983834](https://images.unsplash.com/photo-1597428983834-58c4ec5640fb) | Besart Ademi |
 | `dev-mountain-*` | [Unsplash photo 1605454091459](https://images.unsplash.com/photo-1605454091459-f525dbe3b035) | Besart Ademi |
 
-The San Antonio, Texas page (/texas) uses these stock photos (none show named people from the company):
+The San Antonio, Texas page (/texas) uses these stock photos (none show named people from the company).
+Pexels photos are under the [Pexels License](https://www.pexels.com/license/) (free for commercial use).
 
 | File | Source |
 | --- | --- |
-| `tx-hero-*` (mirrored) | [Unsplash photo 1600828576920](https://images.unsplash.com/photo-1600828576920-cb1528d7ac66) |
-| `tx-bluebonnets-*` | [Unsplash photo 1586026799043](https://images.unsplash.com/photo-1586026799043-aa5d8e20a7f3) |
-| `tx-star-*` | [Unsplash photo 1639856418879](https://images.unsplash.com/photo-1639856418879-ff31d601a999) |
-| `tx-alamo-*` | [Unsplash photo 1771304421319](https://images.unsplash.com/photo-1771304421319-3ffb8b579a62) |
-| `tx-windmill-*` | [Unsplash photo 1642046058848](https://images.unsplash.com/photo-1642046058848-e8809074fb02) |
-| `tx-longhorn-*` | [Unsplash photo 1705575553477](https://images.unsplash.com/photo-1705575553477-11c2eb890dd3) |
+| `tx-hero-*` (agent placed in front of the flag) | [Pexels photo 7709228](https://www.pexels.com/photo/7709228/) and [Unsplash photo 1629299863172](https://images.unsplash.com/photo-1629299863172-9ae3156fe212) |
+| `tx-agents-*` | [Pexels photo 8867631](https://www.pexels.com/photo/8867631/) |
+| `tx-floor-*` | [Pexels photo 7709179](https://www.pexels.com/photo/7709179/) |
+| `tx-flag-*` | [Unsplash photo 1641766008615](https://images.unsplash.com/photo-1641766008615-81d04229459e) |
+| `tx-team-*` | [Pexels photo 8867382](https://www.pexels.com/photo/8867382/) |
+| `tx-sky-*` | [Unsplash photo 1609704001758](https://images.unsplash.com/photo-1609704001758-682c89a4d8b3) |
