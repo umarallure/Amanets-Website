@@ -78,3 +78,9 @@
   .tx .merida .merida-lead .m-photo::after { background: linear-gradient(0deg, #111 0%, rgba(17,17,17,.86) 26%, rgba(17,17,17,0) 62%); }
   .tx .merida .merida-grid .merida-lead { box-shadow: none; }
 }
+
+/* phones: a short photo, so the form starts on the first screen */
+@media (max-width: 599px) {
+  .tx-hero { gap: 13px; padding: 18px var(--gutter) 194px; }
+  .tx-form { gap: 12px; padding: 18px 20px 22px; }
+}
