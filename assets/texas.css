@@ -90,7 +90,7 @@
   .tx-hero .hero-lede { font-size: 16px; line-height: 1.45; }
 }
 
-.tx-f em { font-style: normal; font-weight: 500; color: #555; }
+.tx-f em { font-style: normal; color: #c8141b; }
 .tx-f input[aria-invalid] { border-color: #d71920; box-shadow: 0 0 0 1px #d71920; }
 .tx-err { color: #b3131a; font-size: 14px; } .tx-err[hidden] { display: none; }
 
@@ -103,8 +103,13 @@
 .fit-pop .sa-fit-head { gap: 10px; }
 .fit-pop .sa-fit-head h2 { padding-right: 52px; font-size: 1.9rem; }
 .fit-pop .fit-meter { max-width: none; }
-.fit-pop .sa-fit-sec.qualified { padding-top: 72px; }
 @media (min-width: 700px) { .fit-pop { width: 560px; margin: auto; border-radius: 20px; } .fit-pop .sa-fit-sec { padding: 32px; } }
+/* matched: the red card has the same margin on every side, with the green tick and the close button in its corner */
+.fit-pop .sa-fit-body:not(.qualified) { row-gap: 0; }
+.fit-pop .sa-fit-sec.qualified { padding: 16px 16px max(16px, env(safe-area-inset-bottom)); }
+.fit-pop:has(.qualified) .sheet-close { top: 30px; right: 30px; border-color: rgba(255, 255, 255, .5); background: rgba(0, 0, 0, .22); }
+.fit-pop .fit-result svg.fit-tick { position: absolute; top: 14px; right: 68px; margin: 0; border: 2px solid #fff; background: #15803d; stroke: #fff; }
+.fit-pop .fit-logo { max-width: calc(100% - 100px); margin: -4px 0 18px; }
 @media (prefers-reduced-motion: no-preference) {
   .fit-pop[open] { animation: fit-pop-in .4s cubic-bezier(.2, .8, .2, 1); }
   @keyframes fit-pop-in { from { opacity: 0; transform: translateY(40px); } }
