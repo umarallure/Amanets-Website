@@ -105,3 +105,11 @@
   .fit-pop[open] { animation: fit-pop-in .4s cubic-bezier(.2, .8, .2, 1); }
   @keyframes fit-pop-in { from { opacity: 0; transform: translateY(40px); } }
 }
+
+/* ── Footer: Instagram ── */
+.foot .foot-social { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid #3a3a3a; border-radius: 12px; color: #fff; transition: background-color .16s ease, border-color .16s ease; }
+.foot-social svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.foot .foot-social:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+@media (hover: hover) { .foot .foot-social:hover { background: #d71920; border-color: #d71920; } }
+.foot .foot-social { margin-left: auto; }
+@media (max-width: 899px) { .tx .foot { display: flex; flex-wrap: wrap; } .tx .foot-links { width: 100%; } }
