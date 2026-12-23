@@ -73,7 +73,7 @@ def card(path, kicker, title, tail, footer_l, footer_r):
 card('home.jpg', 'Amanet', 'People & Possibility', 'Find your place.', 'amanets.com', 'Kosovo · Mérida · Puerto Rico')
 card('merida.jpg', 'Amanet · Mérida', 'Empleos en Mérida', 'Postúlate hoy.', 'amanets.com/merida', 'Empresa de EE. UU. · Capacitación desde el primer día')
 card('puerto-rico.jpg', 'Amanet · Puerto Rico', 'Agentes de ventas en Puerto Rico', 'Vende desde la isla.', 'amanets.com/puerto-rico', 'Empresa de EE. UU. · Equipo bilingüe')
-card('texas.jpg', 'Insurance agents · Texas', 'We bring the leads.', 'You close them.', 'amanets.com/texas', 'Work from home · Base pay plus commission')
+card('texas.jpg', 'Life insurance agents · Texas', 'Start your insurance career.', 'Guided from day 1.', 'amanets.com/texas', 'Work from home · Uncapped commission')
 card('developers.jpg', 'Amanet · Kosovo', 'Software developers in Kosovo', 'Your code is your CV.', 'amanets.com/developers', 'US company · Hiring by real challenges')
 
 # ---- jobs, in both languages ----
