@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="/assets/referral.css?v=20261118-email-required" />
-<link rel="stylesheet" href="/assets/texas.css?v=15" />
+<link rel="stylesheet" href="/assets/texas.css?v=17" />
 </head>
 <body data-page="texas" data-title="tx.meta.title" class="tx">
 <svg class="sprite" aria-hidden="true" focusable="false"><defs>
@@ -218,7 +218,12 @@
   </section>
 
   <section class="tx-closing" aria-labelledby="closing-title">
-    <picture aria-hidden="true"><source type="image/webp" srcset="/assets/img/tx-sky-1600.webp" /><img src="/assets/img/tx-sky-1600.jpg" alt="" width="1600" height="900" loading="lazy" decoding="async" /></picture>
+    <picture aria-hidden="true">
+      <source media="(max-width: 699px)" type="image/webp" srcset="/assets/img/tx-closing-phone-900.webp" />
+      <source media="(max-width: 699px)" srcset="/assets/img/tx-closing-phone-900.jpg" />
+      <source type="image/webp" srcset="/assets/img/tx-closing-1800.webp" />
+      <img src="/assets/img/tx-closing-1800.jpg" alt="" width="1800" height="1200" loading="lazy" decoding="async" />
+    </picture>
     <div class="tx-closing-in" data-reveal>
       <h2 id="closing-title">Your next customer is ready to talk. Are you?</h2>
       <button type="button" class="btn btn-red btn-lg" data-open="apply">Apply now</button>
