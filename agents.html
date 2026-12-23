@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="/assets/referral.css?v=20261118-email-required" />
-<link rel="stylesheet" href="/assets/texas.css?v=20" />
+<link rel="stylesheet" href="/assets/texas.css?v=21" />
 <link rel="stylesheet" href="/assets/agents.css?v=7" />
 </head>
 <body data-page="agents" data-title="us.meta.title" class="tx us">
@@ -99,10 +99,10 @@
         <h2 id="tx-form-title">Start your application</h2>
       </div>
       <div class="tx-form-body">
-      <label class="tx-f"><span>Full name <em>(required)</em></span><input name="name" autocomplete="name" maxlength="140" required aria-describedby="tx-name-err" /><span class="tx-err" id="tx-name-err" role="alert" hidden>Enter your full name to continue.</span></label>
+      <label class="tx-f"><span>Full Name <em aria-hidden="true">*</em></span><input name="name" autocomplete="name" maxlength="140" required aria-describedby="tx-name-err" /><span class="tx-err" id="tx-name-err" role="alert" hidden>Enter your full name to continue.</span></label>
       <label class="tx-f">Phone<input name="phone_local" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="20" placeholder="(555) 555-0100" /></label>
       <label class="tx-f">Email<input name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" spellcheck="false" /></label>
-      <label class="tx-f"><span>State <em>(required)</em></span>
+      <label class="tx-f"><span>State <em aria-hidden="true">*</em></span>
         <select name="us_state" id="tx-state" autocomplete="address-level1" required aria-describedby="tx-state-err">
           <option value="">Choose your state</option>
           <option value="Alabama" data-code="AL">Alabama</option>

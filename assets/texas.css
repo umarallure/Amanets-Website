@@ -90,7 +90,7 @@
   .tx-hero .hero-lede { font-size: 16px; line-height: 1.45; }
 }
 
-.tx-f em { font-style: normal; font-weight: 500; color: #555; }
+.tx-f em { font-style: normal; color: #c8141b; }
 .tx-f input[aria-invalid] { border-color: #d71920; box-shadow: 0 0 0 1px #d71920; }
 .tx-err { color: #b3131a; font-size: 14px; } .tx-err[hidden] { display: none; }
 
