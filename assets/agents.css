@@ -2,7 +2,6 @@
    the family section and the closing photo differ. Photo credits in CREDITS.md. */
 
 /* ── Hero: on phones the photo sits under the text, right above the form ── */
-.us .tx-hero h1 { max-width: 10em; }
 @media (max-width: 899px) {
   .us .tx-stage .hero-photo { background: #090909; }
   .us .tx-stage .hero-photo img { position: absolute; top: auto; left: 0; bottom: 0; width: 100%; height: auto; aspect-ratio: 900 / 520; object-position: 50% 0; }
@@ -11,7 +10,7 @@
 }
 @media (min-width: 900px) {
   .us .tx-stage .hero-photo img { object-position: 50% 20%; }
-  .us .tx-stage::after { background: linear-gradient(90deg, rgba(9,9,9,.96) 0%, rgba(9,9,9,.88) 32%, rgba(9,9,9,.1) 62%, rgba(9,9,9,0) 100%), linear-gradient(0deg, rgba(9,9,9,.6) 0%, rgba(9,9,9,0) 24%) !important; }
+  .us .tx-stage::after { background: linear-gradient(90deg, rgba(9,9,9,.96) 0%, rgba(9,9,9,.88) 36%, rgba(9,9,9,.62) 52%, rgba(9,9,9,.06) 70%, rgba(9,9,9,0) 100%), linear-gradient(0deg, rgba(9,9,9,.6) 0%, rgba(9,9,9,0) 24%) !important; }
 }
 
 /* ── Short form: the state list (the card itself is in texas.css) ── */
