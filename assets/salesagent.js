@@ -34,7 +34,7 @@
     body.classList.toggle('qualified', ok);
     section.classList.toggle('qualified', ok); // also hides the heading block, so only the card shows
     result.hidden = !ok;
-    hint.hidden = ok;
+    if (hint) hint.hidden = ok; // the US and Texas pages have no hint line
     boxes.forEach(function (box) { box.tabIndex = ok ? -1 : 0; });
   }
 
