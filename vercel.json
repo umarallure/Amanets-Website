@@ -79,7 +79,7 @@
       ]
     },
     {
-      "source": "/(merida|puerto-rico|texas)",
+      "source": "/(merida|puerto-rico|texas|agents)",
       "headers": [
         {
           "key": "Content-Security-Policy",

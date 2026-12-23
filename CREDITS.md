@@ -57,3 +57,15 @@ Pexels photos are under the [Pexels License](https://www.pexels.com/license/) (f
 | `tx-team-*` | [Pexels photo 8867382](https://www.pexels.com/photo/8867382/) |
 | `tx-closing-1800` | [Pexels photo 8867431](https://www.pexels.com/photo/8867431/) |
 | `tx-closing-phone-900` | [Pexels photo 8867433](https://www.pexels.com/photo/8867433/) |
+
+The US agents page (/agents) uses these Pexels photos ([Pexels License](https://www.pexels.com/license/), free for commercial use).
+None of the families shown are customers. It also reuses `tx-agents-*`, `tx-team-*` and `tx-floor-*` from the Texas page.
+
+| File | Source |
+| --- | --- |
+| `us-hero-*` | [Pexels photo 8867433](https://www.pexels.com/photo/8867433/) |
+| `us-kitchen-*` | [Pexels photo 4259140](https://www.pexels.com/photo/4259140/) |
+| `us-table-*` | [Pexels photo 3807571](https://www.pexels.com/photo/3807571/) |
+| `us-park-*` | [Pexels photo 4205505](https://www.pexels.com/photo/4205505/) |
+| `us-home-*` | [Pexels photo 4240505](https://www.pexels.com/photo/4240505/) |
+| `us-closing-*` | [Pexels photo 1128318](https://www.pexels.com/photo/1128318/) |

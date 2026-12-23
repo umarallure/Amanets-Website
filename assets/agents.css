@@ -1,0 +1,50 @@
+/* US agents (/agents). Loads after texas.css and shares its layout; only the hero photo, the state box,
+   the family section and the closing photo differ. Photo credits in CREDITS.md. */
+
+/* ── Hero: on phones the photo sits under the text, right above the form ── */
+.us .tx-hero h1 { max-width: 10em; }
+@media (max-width: 899px) {
+  .us .tx-stage .hero-photo { background: #090909; }
+  .us .tx-stage .hero-photo img { position: absolute; top: auto; left: 0; bottom: 0; width: 100%; height: auto; aspect-ratio: 900 / 520; object-position: 50% 0; }
+  .us .tx-stage::after { background: linear-gradient(180deg, #090909 0, #090909 calc(100% - 57.8vw), rgba(9,9,9,.45) calc(100% - 50vw), rgba(9,9,9,0) calc(100% - 38vw)) !important; }
+  .us .tx-hero { padding-bottom: 54vw; }
+}
+@media (min-width: 900px) {
+  .us .tx-stage .hero-photo img { object-position: 50% 20%; }
+  .us .tx-stage::after { background: linear-gradient(90deg, rgba(9,9,9,.96) 0%, rgba(9,9,9,.88) 32%, rgba(9,9,9,.1) 62%, rgba(9,9,9,0) 100%), linear-gradient(0deg, rgba(9,9,9,.6) 0%, rgba(9,9,9,0) 24%) !important; }
+  .us .tx-hero { padding-bottom: 170px; }
+  .us .tx-start { margin-top: -130px; }
+}
+
+/* ── Short form: one more box, so two rows of three on wide screens ── */
+.tx-f select { width: 100%; min-height: 50px; padding: 0 40px 0 14px; border: 1px solid #a9a9a9; border-radius: 8px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%23111' stroke-width='2'%3E%3Cpath d='M1 1l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center; color: #111; font: 400 16px/1.2 inherit; font-family: inherit; appearance: none; }
+.tx-f select:focus-visible { outline: 2px solid #d71920; outline-offset: 2px; }
+.tx-f select[aria-invalid] { border-color: #d71920; box-shadow: 0 0 0 1px #d71920; }
+.us .tx-form { align-items: start; }
+.us .tx-form .btn { align-self: end; }
+@media (min-width: 700px) { .us .tx-seg { grid-column: 1 / -1; } }
+@media (min-width: 1100px) {
+  .us .tx-form { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .us .tx-seg { grid-column: auto; }
+  .us .tx-form .btn { width: 100%; }
+}
+
+/* ── Families ── */
+.us-fam { padding: clamp(56px, 8vw, 104px) var(--gutter) 0; background: #090909; }
+.us-fam-in { display: grid; gap: clamp(26px, 4vw, 44px); max-width: var(--max); margin: 0 auto; }
+.us-fam-head { display: grid; gap: 14px; }
+.us-fam h2 { max-width: 14em; font-size: clamp(2rem, 5vw, 3.4rem); font-weight: 700; line-height: 1.04; letter-spacing: -.035em; text-wrap: balance; }
+.us-fam-head p { max-width: 36em; color: #cfcfcf; font-size: 17px; }
+.us-fam-grid { display: grid; gap: 30px; }
+.us-fam figure { display: grid; gap: 16px; align-content: start; margin: 0; }
+.us-fam img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 14px; }
+.us-fam h3 { font-size: clamp(1.3rem, 2.2vw, 1.5rem); font-weight: 700; letter-spacing: -.02em; }
+.us-fam figcaption p { margin-top: 6px; color: #cfcfcf; }
+@media (min-width: 800px) { .us-fam-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; } }
+
+/* ── Closing: a family in the street ── */
+.us .tx-closing img { object-position: 50% 45%; }
+@media (max-width: 699px) { .us .tx-closing img { object-position: 70% 45%; } }
+.us .nb { white-space: nowrap; }
+.us .merida .merida-students .m-photo img { object-position: 50% 12%; } /* her whole face stays in the tile */
+@media (min-width: 600px) and (max-width: 899px) { .us .tx-hero { padding-bottom: 57vw; } }
