@@ -1,4 +1,4 @@
-/* San Antonio, Texas (/texas). Builds on referral.css: only the hero with its short form, the pay section and the
+/* Texas (/texas). Builds on referral.css: only the hero with its short form, the pay line and the
    closing photo are its own. Black, white and red, with Texas flags and agents on headsets (credits in CREDITS.md). */
 .tx .lang-switch[hidden] { display: none; }
 .tx .bar .bar-cta { display: inline-flex; } /* no language switch here, so the button fits on phones too */
@@ -45,27 +45,14 @@
   .tx-form .btn { grid-column: auto; width: auto; padding-inline: 28px; }
 }
 
-/* ── Pay ──────────────────────────────────────────────── */
-.tx-pay { padding: clamp(56px, 9vw, 112px) var(--gutter); background: #090909; }
-.tx-wrap { display: grid; gap: 44px; max-width: var(--max); margin: 0 auto; }
-.tx-pay h2 { max-width: 13em; font-size: clamp(1.9rem, 5vw, 2.9rem); font-weight: 700; line-height: 1.06; letter-spacing: -.03em; text-wrap: balance; }
-.tx-big { margin-top: 26px; font-size: clamp(4.2rem, 17vw, 8.4rem); font-weight: 700; line-height: .9; letter-spacing: -.055em; font-variant-numeric: tabular-nums; }
-.tx-big-note { margin-top: 14px; max-width: 24em; font-size: clamp(1.05rem, 2vw, 1.25rem); color: #d4d4d4; }
-/* The bar runs from $30,000 to $140,000; each mark sits at its true place on that scale. */
-.tx-range { position: relative; height: 10px; margin-top: 34px; border-radius: 5px; background: linear-gradient(90deg, #3a3a3a 0 6.4%, #d71920 6.4% 91.8%, #3a3a3a 91.8%); }
-.tx-range i { position: absolute; top: 50%; width: 4px; height: 26px; margin: -13px 0 0 -2px; border-radius: 2px; background: #fff; }
-.tx-range .tx-lo { left: 6.4%; } .tx-range .tx-mid { left: 19.5%; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; border: 5px solid #d71920; } .tx-range .tx-hi { left: 91.8%; }
-.tx-ends { display: flex; justify-content: space-between; gap: 20px; margin: 20px 0 0; }
-.tx-ends dt { font-size: 14px; color: #b5b5b5; } .tx-ends dd { margin: 2px 0 0; font-size: clamp(1rem, 2vw, 1.2rem); font-weight: 700; } .tx-ends .hi { text-align: right; }
-.tx-facts { list-style: none; margin: 0; padding: 0; }
-.tx-facts li { display: grid; gap: 2px; padding: 18px 0; border-top: 1px solid #2c2c2c; }
-.tx-facts li:last-child { border-bottom: 1px solid #2c2c2c; }
-.tx-facts b { font-size: 1.7rem; font-weight: 700; line-height: 1.15; letter-spacing: -.03em; }
-.tx-facts span { color: #c8c8c8; font-size: 16px; }
+/* ── Pay: one line, below the benefits ── */
+.tx-pay { padding: clamp(48px, 7vw, 88px) var(--gutter); background: #090909; }
+.tx-wrap { display: grid; gap: 22px; max-width: var(--max); margin: 0 auto; }
+.tx-line { max-width: 27em; font-size: clamp(1.45rem, 3.4vw, 2.3rem); font-weight: 500; line-height: 1.28; letter-spacing: -.02em; color: #cfcfcf; text-wrap: pretty; }
+.tx-line b { font-weight: 700; color: #fff; }
 .tx-src { max-width: 78ch; font-size: 14px; color: #a8a8a8; } .tx-src a { text-decoration: underline; text-underline-offset: 3px; }
-@media (min-width: 960px) { .tx-wrap { grid-template-columns: 1.35fr 1fr; column-gap: 72px; align-items: start; } .tx-src { grid-column: 1 / -1; } .tx-facts li { grid-template-columns: 9.4rem 1fr; gap: 18px; align-items: baseline; } .tx-facts b { font-size: 1.5rem; } }
 
-.tx .sa-why .merida-usd::after { content: "210"; content: "210" / ""; }
+.tx .sa-why .merida-usd::after { content: "$"; content: "$" / ""; }
 .tx-skip { margin-top: 14px; max-width: 18em; font-size: 15px; color: #c4c4c4; }
 
 /* ── Closing ─────────────────────────────────────────── */
@@ -78,3 +65,16 @@
 /* keep the faces clear of the tile titles */
 .tx .merida-lead .m-photo img { object-position: 50% 58%; }
 .tx .merida-uni .m-photo img { object-position: 50% 42%; }
+
+/* each sentence of the headline keeps its own line */
+.tx-hero h1 span { display: block; }
+@media (min-width: 900px) { .tx-hero h1 { max-width: none; } }
+/* photo and red tiles share one title size */
+.tx .merida .merida-grid h3, .tx .merida.sa-why .merida-grid h3 { font-size: clamp(1.3rem, 2.2vw, 1.5rem); }
+@media (max-width: 699px) {
+  .tx .merida .merida-grid .merida-lead.has-photo { min-height: 430px; }
+  .tx .merida .merida-lead .m-photo img { object-position: 62% 0; }
+  .tx .merida .merida-lead .m-photo { bottom: 24%; height: auto; }
+  .tx .merida .merida-lead .m-photo::after { background: linear-gradient(0deg, #111 0%, rgba(17,17,17,.86) 26%, rgba(17,17,17,0) 62%); }
+  .tx .merida .merida-grid .merida-lead { box-shadow: none; }
+}

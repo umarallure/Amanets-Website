@@ -91,13 +91,13 @@
     'Universiteti i Mitrovicës “Isa Boletini”', 'Universiteti i Gjilanit “Kadri Zeka”', 'Universiteti i Gjakovës “Fehmi Agani”',
     'Universiteti i Shkencave të Aplikuara – Ferizaj', 'Kolegji AAB', 'Kolegji UBT', 'Kolegji Universum – UNI', 'RIT Kosovo – A.U.K',
     'Cacttus Education', 'PROED Academy', 'Shkolla Profesionale e UBT-së', OTHER_SCHOOL];
-  var TEXAS_ROLES = ['Licensed Agent']; // San Antonio
+  var TEXAS_ROLES = ['Licensed Agent'];
   function norm(text) { return String(text || '').trim().toLowerCase(); }
   function shapeRoles(all) {
     var wanted = PAGE === 'developers' ? DEV_ROLES : PAGE === 'texas' ? TEXAS_ROLES : PAGE === 'salesagent' ? CITY_ROLES : MERIDA_ROLES;
     var out = wanted.map(function (title) {
       var hit = all.filter(function (o) { return norm(o.title) === norm(title); })[0];
-      return hit || (PAGE === 'developers' ? { title: title, title_es: title, vacancies: 0, location: 'Kosovo' } : PAGE === 'texas' ? { title: title, title_es: title, vacancies: 0, location: 'San Antonio' } : null);
+      return hit || (PAGE === 'developers' ? { title: title, title_es: title, vacancies: 0, location: 'Kosovo' } : PAGE === 'texas' ? { title: title, title_es: title, vacancies: 0, location: 'Texas' } : null);
     }).filter(Boolean);
     return out.length ? out : all;
   }
