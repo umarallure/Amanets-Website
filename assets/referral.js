@@ -2,10 +2,10 @@
   'use strict';
   var site = window.site, el = site.el, t = site.t;
   var params = new URLSearchParams(location.search);
-  var PAGE = document.body.getAttribute('data-page') || ''; // which landing page this is: '', 'salesagent' or 'developers'
+  var PAGE = document.body.getAttribute('data-page') || ''; // which landing page this is: '', 'salesagent', 'developers' or 'texas'
   var ref = (params.get('ref') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12);
   // "Keller" is the CEO's own QR code; printed codes without ?src= are his.
-  var source = (params.get('src') || ({ salesagent: 'PR-SalesAgent', developers: 'KS-Developers' }[PAGE] || 'Keller')).slice(0, 40);
+  var source = (params.get('src') || ({ salesagent: 'PR-SalesAgent', developers: 'KS-Developers', texas: 'TX-LicensedAgent' }[PAGE] || 'Keller')).slice(0, 40);
   var OTHER_SCHOOL = 'Other university';
   var MAX_CV = 4 * 1024 * 1024;
   var config = null, openings = [], configFailed = false;
@@ -91,12 +91,13 @@
     'Universiteti i Mitrovicës “Isa Boletini”', 'Universiteti i Gjilanit “Kadri Zeka”', 'Universiteti i Gjakovës “Fehmi Agani”',
     'Universiteti i Shkencave të Aplikuara – Ferizaj', 'Kolegji AAB', 'Kolegji UBT', 'Kolegji Universum – UNI', 'RIT Kosovo – A.U.K',
     'Cacttus Education', 'PROED Academy', 'Shkolla Profesionale e UBT-së', OTHER_SCHOOL];
+  var TEXAS_ROLES = ['Licensed Agent']; // San Antonio
   function norm(text) { return String(text || '').trim().toLowerCase(); }
   function shapeRoles(all) {
-    var wanted = PAGE === 'developers' ? DEV_ROLES : PAGE === 'salesagent' ? CITY_ROLES : MERIDA_ROLES;
+    var wanted = PAGE === 'developers' ? DEV_ROLES : PAGE === 'texas' ? TEXAS_ROLES : PAGE === 'salesagent' ? CITY_ROLES : MERIDA_ROLES;
     var out = wanted.map(function (title) {
       var hit = all.filter(function (o) { return norm(o.title) === norm(title); })[0];
-      return hit || (PAGE === 'developers' ? { title: title, title_es: title, vacancies: 0, location: 'Kosovo' } : null);
+      return hit || (PAGE === 'developers' ? { title: title, title_es: title, vacancies: 0, location: 'Kosovo' } : PAGE === 'texas' ? { title: title, title_es: title, vacancies: 0, location: 'San Antonio' } : null);
     }).filter(Boolean);
     return out.length ? out : all;
   }
@@ -363,6 +364,9 @@
     openForm(opener.getAttribute('data-open'), null, track ? { note: 'Track: ' + track } : null);
   });
 
+  // The short form in the Texas hero hands its answers to the full form.
+  document.addEventListener('amanet:apply', function (event) { openForm('apply', null, { prefill: event.detail }); });
+
   /* ── Privacy notice popup ──────────────────────────────────────
      Opens from the footer link and from the consent line in the form. It is its own dialog stacked on top, so
      opening it from the form keeps whatever the visitor has typed. A #privacy link (for example from the partner
@@ -450,7 +454,7 @@
     var form = el('form', { class: 'form', novalidate: true });
 
     var code = el('select', { name: 'phone_code', class: 'phone-code', 'data-i18n-attr': 'aria-label:form.phoneCode', 'aria-label': t('form.phoneCode') });
-    fillCountries(code, { salesagent: 'PR', developers: 'XK' }[PAGE] || 'VE');
+    fillCountries(code, { salesagent: 'PR', developers: 'XK', texas: 'US' }[PAGE] || 'VE');
     var local = el('input', { name: 'phone_local', type: 'tel', inputmode: 'tel', autocomplete: 'tel-national', maxlength: '20', 'data-i18n-attr': 'placeholder:form.phonePlaceholder', placeholder: t('form.phonePlaceholder') });
     var phone = field('form.phone', local, { required: true, wide: true });
     var codeWrap = el('div', { class: 'phone-code-wrap' }, [el('span', { class: 'phone-code-face', 'aria-hidden': 'true' }), code]);
@@ -476,8 +480,8 @@
 
     form.appendChild(section('form.aboutYou', about));
     var working = field('form.working', choice('working_status', cfg.workStatusOptions, true), { required: true });
-    // Puerto Rico forms don't ask for a university, but the CRM still requires a school, so send its neutral answer.
-    var noSchool = PAGE === 'salesagent';
+    // Puerto Rico and Texas forms don't ask for a university, but the CRM still requires a school, so send its neutral answer.
+    var noSchool = PAGE === 'salesagent' || PAGE === 'texas';
     var studies = noSchool ? [working] : [field('form.school', school, { required: true }), other, working];
     if (apply) studies.push(field('form.schedule', choice('work_schedule', cfg.scheduleOptions, true), { required: true }));
     form.appendChild(section('form.studies', studies));
@@ -492,9 +496,16 @@
       } else if (PAGE === 'developers') {
         var dev = openings.filter(function (o) { return /develop|software|engineer|desarroll/i.test(o.title + ' ' + (o.title_es || '')); })[0];
         if (dev) roleSelect.value = dev.title;
-      }
+      } else if (PAGE === 'texas') roleSelect.value = TEXAS_ROLES[0];
+      // Texas asks for the state license; send() puts the answer at the top of the note, where recruiters read it.
+      var license = PAGE === 'texas' ? el('select', { name: 'tx_license' }, [
+        el('option', { value: '', 'data-i18n': 'form.select', text: t('form.select') }),
+        el('option', { value: 'Yes', 'data-i18n': 'tx.licYes', text: t('tx.licYes') }),
+        el('option', { value: 'Not yet', 'data-i18n': 'tx.licNo', text: t('tx.licNo') })
+      ]) : null;
       form.appendChild(section('form.position', [
         field('form.role', roleSelect, { required: true, wide: true }),
+        license ? field('tx.license', license, { required: true, wide: true }) : null,
         field('form.english', choice('english', cfg.englishOptions, true), { required: true }),
         field('form.availability', choice('availability', cfg.availabilityOptions, true), { required: true })
       ]));
@@ -525,6 +536,9 @@
       var none = (cfg.schoolOptions || []).filter(function (o) { return /^not in university$/i.test(o.value); })[0];
       form.appendChild(el('input', { type: 'hidden', name: 'school', value: none ? none.value : 'Not in university' }));
     }
+    // Answers already given in the short form on the page.
+    var given = (extras && extras.prefill) || {};
+    Object.keys(given).forEach(function (name) { var c = form.querySelector('[name="' + name + '"]'); if (c && given[name]) c.value = given[name]; });
     form.appendChild(el('label', { class: 'honey', 'aria-hidden': 'true' }, ['Website', el('input', { name: 'website', tabindex: '-1', autocomplete: 'off' })]));
     var consent = el('input', { type: 'checkbox', name: 'consent', required: true, id: 'f' + (++uid) });
     form.appendChild(el('div', { class: 'consent' }, [
@@ -616,15 +630,19 @@
     // The CRM only knows its own school list. A Kosovo university it has never heard of goes in as "Other university" plus the name.
     var chosenSchool = data.get('school'), known = (config && config.crmSchools) || [];
     if (PAGE === 'developers' && chosenSchool && known.length && known.indexOf(chosenSchool) < 0) { data.set('school', OTHER_SCHOOL); data.set('school_other', chosenSchool); }
+    if (data.has('tx_license')) {
+      data.set('note', ('Texas insurance license: ' + data.get('tx_license') + '\n' + (data.get('note') || '')).trim());
+      data.delete('tx_license');
+    }
     data.set('action', kind); data.set('ref', ref); data.set('source', source);
     // The CRM files an applicant under the country of the page they applied from ('' = Mérida, also /j/<slug> links). Partners are not touched.
-    if (kind === 'apply') data.set('country', { salesagent: 'Puerto Rico', developers: 'Kosovo' }[PAGE] || 'Venezuela');
+    if (kind === 'apply') data.set('country', { salesagent: 'Puerto Rico', developers: 'Kosovo', texas: 'United States' }[PAGE] || 'Venezuela');
     submit.disabled = true; submit.setAttribute('aria-busy', 'true'); submit.setAttribute('data-i18n', 'form.sending'); submit.textContent = t('form.sending');
     fetch(site.API + '/api/referrals', { method: 'POST', body: data })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (body) { return { ok: r.ok, body: body }; }); })
       .then(function (res) {
         if (!res.ok) throw new Error(site.apiError(res.body.error));
-        if (kind === 'partner') { var landing = { salesagent: 'puerto-rico', developers: 'developers' }[PAGE]; location.assign('/referral/partner' + (landing ? '?p=' + landing : '') + '#' + res.body.token); return; }
+        if (kind === 'partner') { var landing = { salesagent: 'puerto-rico', developers: 'developers', texas: 'texas' }[PAGE]; location.assign('/referral/partner' + (landing ? '?p=' + landing : '') + (PAGE === 'texas' ? '&lang=en' : '') + '#' + res.body.token); return; }
         showDone();
       })
       .catch(function (error) {

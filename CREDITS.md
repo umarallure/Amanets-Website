@@ -44,3 +44,14 @@ The Kosovo developers page (/developers) uses these stock photos (none show name
 | `dev-flag-*` | [Unsplash photo 1663296160098](https://images.unsplash.com/photo-1663296160098-62b9731e122c) | aboodi vesakaran |
 | `dev-hills-*` | [Unsplash photo 1597428983834](https://images.unsplash.com/photo-1597428983834-58c4ec5640fb) | Besart Ademi |
 | `dev-mountain-*` | [Unsplash photo 1605454091459](https://images.unsplash.com/photo-1605454091459-f525dbe3b035) | Besart Ademi |
+
+The San Antonio, Texas page (/texas) uses these stock photos (none show named people from the company):
+
+| File | Source |
+| --- | --- |
+| `tx-hero-*` (mirrored) | [Unsplash photo 1600828576920](https://images.unsplash.com/photo-1600828576920-cb1528d7ac66) |
+| `tx-bluebonnets-*` | [Unsplash photo 1586026799043](https://images.unsplash.com/photo-1586026799043-aa5d8e20a7f3) |
+| `tx-star-*` | [Unsplash photo 1639856418879](https://images.unsplash.com/photo-1639856418879-ff31d601a999) |
+| `tx-alamo-*` | [Unsplash photo 1771304421319](https://images.unsplash.com/photo-1771304421319-3ffb8b579a62) |
+| `tx-windmill-*` | [Unsplash photo 1642046058848](https://images.unsplash.com/photo-1642046058848-e8809074fb02) |
+| `tx-longhorn-*` | [Unsplash photo 1705575553477](https://images.unsplash.com/photo-1705575553477-11c2eb890dd3) |
