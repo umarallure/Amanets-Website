@@ -12,37 +12,42 @@
 .tx-hero h1 { max-width: 11em; font-size: clamp(2.5rem, 10.6vw, 3.4rem); font-weight: 700; line-height: 1.02; letter-spacing: -.035em; text-wrap: balance; }
 .tx-hero h1 span { color: #ff5a60; }
 .tx-hero .hero-lede { color: #f0f0f0; }
-.tx-start { position: relative; z-index: 2; margin-top: -56px; padding: 0 var(--gutter); }
-.tx-form { display: grid; gap: 14px; max-width: var(--max); margin: 0 auto; padding: 22px; border-radius: 14px; background: #fff; color: #111; box-shadow: 0 26px 60px rgba(0, 0, 0, .5); }
-.tx-form-head h2 { font-size: 1.45rem; font-weight: 700; letter-spacing: -.02em; }
-.tx-form-head p { color: #555; font-size: 15px; }
-.tx-f, .tx-seg legend { font-size: 14px; font-weight: 600; color: #111; }
-.tx-f { display: grid; gap: 6px; }
-.tx-f input { width: 100%; min-height: 50px; padding: 0 14px; border: 1px solid #a9a9a9; border-radius: 8px; background: #fff; color: #111; font: 400 16px/1 inherit; font-family: inherit; }
+.tx-start { position: relative; z-index: 2; max-width: calc(var(--max) + var(--gutter) * 2); margin: -56px auto 0; padding: 0 var(--gutter); }
+
+/* ── Short form: a folder-shaped card. The title sits in the tab, the boxes in the wider part below ── */
+.tx-form { color: #111; filter: drop-shadow(0 18px 34px rgba(0, 0, 0, .45)); }
+.tx-form-head { position: relative; z-index: 1; width: fit-content; margin-bottom: -1px; padding: 13px 26px 1px 18px; border-radius: 14px 14px 0 0; background: #fff; }
+.tx-form-head::after { content: ""; position: absolute; left: 100%; bottom: 1px; width: 14px; height: 14px; background: radial-gradient(circle at 100% 0, transparent 13.5px, #fff 14px); } /* the inside curve of the step */
+.tx-form-head h2 { font-size: 1.2rem; font-weight: 700; letter-spacing: -.02em; line-height: 1.2; }
+.tx-form-body { display: grid; gap: 10px; padding: 12px 18px 18px; border-radius: 0 14px 14px 14px; background: #fff; }
+.tx-f, .tx-seg legend { font-size: 13px; font-weight: 600; line-height: 1.3; color: #111; }
+.tx-f { display: grid; gap: 4px; align-content: start; min-width: 0; }
+.tx-f input, .tx-f select { width: 100%; min-height: 44px; padding: 0 12px; border: 1px solid #a9a9a9; border-radius: 8px; background: #fff; color: #111; font: 400 16px/1.2 inherit; font-family: inherit; }
 .tx-f input::placeholder { color: #6d6d6d; }
-.tx-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0; padding: 0; border: 0; min-width: 0; }
-.tx-seg legend { padding: 0; margin-bottom: 6px; }
+.tx-seg { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.tx-seg legend { padding: 0; }
 .tx-seg label { position: relative; cursor: pointer; }
-.tx-seg input { position: absolute; inset: 0; opacity: 0; margin: 0; width: 100%; height: 100%; cursor: pointer; }
-.tx-seg span { display: flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 10px; border: 1px solid #a9a9a9; border-radius: 8px; font-size: 15px; font-weight: 600; white-space: nowrap; transition: background-color .16s ease, color .16s ease; }
-.tx-seg input:checked + span { background: #111; border-color: #111; color: #fff; }
-.tx-f input:focus-visible, .tx-seg input:focus-visible + span { outline: 2px solid #d71920; outline-offset: 2px; }
-.tx-form .btn { width: 100%; min-height: 50px; }
-@media (min-width: 700px) {
-  .tx-form { grid-template-columns: 1fr 1fr; align-items: end; padding: 26px; }
-  .tx-form-head { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
-  .tx-form .btn { grid-column: 1 / -1; }
+.tx-seg input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.tx-seg span { display: flex; align-items: center; gap: 8px; min-height: 44px; font-size: 15px; font-weight: 500; white-space: nowrap; }
+.tx-seg span::before { content: ""; flex: none; width: 20px; height: 20px; border: 1.5px solid #767676; border-radius: 50%; background: #fff; transition: border-width .14s ease, border-color .14s ease; }
+.tx-seg input:checked + span { font-weight: 700; }
+.tx-seg input:checked + span::before { border: 6px solid #d71920; }
+.tx-f input:focus-visible, .tx-f select:focus-visible { outline: 2px solid #d71920; outline-offset: 2px; }
+.tx-seg input:focus-visible + span { outline: 2px solid #d71920; outline-offset: 2px; border-radius: 6px; }
+.tx-form .btn { width: 100%; min-height: 46px; }
+@media (min-width: 600px) {
+  .tx-form-body { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .tx-form .btn { align-self: end; min-height: 44px; }
+  .tx:not(.us) .tx-seg { grid-column: span 2; }
 }
 @media (min-width: 900px) {
   .tx-stage .hero-photo img { object-position: 50% 78%; }
   .tx-stage::after { background: linear-gradient(90deg, rgba(9,9,9,.92) 0%, rgba(9,9,9,.78) 34%, rgba(9,9,9,0) 62%), linear-gradient(0deg, rgba(9,9,9,.7) 0%, rgba(9,9,9,0) 24%) !important; }
-  .tx-hero { min-height: min(calc(100vh - 170px), 700px); align-content: center; gap: 22px; padding-block: 40px 130px; }
+  /* the card lies on the photo, left of the agent: the hero keeps room for it, and it moves up into that room */
+  .tx-hero { min-height: min(calc(100vh - 78px), 760px); align-content: end; gap: 18px; padding-block: 40px 290px; }
   .tx-hero h1 { font-size: clamp(2.8rem, 4.1vw, 4rem); }
-  .tx-start { margin-top: -96px; }
-}
-@media (min-width: 1100px) {
-  .tx-form { grid-template-columns: 1.15fr 1fr 1.25fr 1.2fr auto; gap: 16px 14px; }
-  .tx-form .btn { grid-column: auto; width: auto; padding-inline: 28px; }
+  .tx-start { margin-top: -262px; margin-bottom: 40px; }
+  .tx-form { width: min(760px, max(60%, 620px)); }
 }
 
 /* ── Pay: one line, below the benefits ── */
@@ -83,7 +88,6 @@
   .tx-hero { gap: 12px; padding: 22px var(--gutter) 188px; }
   .tx-hero h1 { font-size: clamp(2.1rem, 10vw, 2.7rem); line-height: 1.03; }
   .tx-hero .hero-lede { font-size: 16px; line-height: 1.45; }
-  .tx-form { gap: 12px; padding: 18px 20px 22px; }
 }
 
 .tx-f em { font-style: normal; font-weight: 500; color: #555; }
