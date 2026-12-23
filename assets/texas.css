@@ -81,7 +81,7 @@
 /* phones: a short photo, so the form starts on the first screen */
 @media (max-width: 599px) {
   .tx-hero { gap: 12px; padding: 22px var(--gutter) 188px; }
-  .tx-hero h1 { font-size: clamp(1.8rem, 8.3vw, 2.2rem); line-height: 1.05; }
+  .tx-hero h1 { font-size: clamp(2.1rem, 10vw, 2.7rem); line-height: 1.03; }
   .tx-hero .hero-lede { font-size: 16px; line-height: 1.45; }
   .tx-form { gap: 12px; padding: 18px 20px 22px; }
 }
