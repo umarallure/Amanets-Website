@@ -36,3 +36,14 @@
 .us .nb { white-space: nowrap; }
 .us .merida .merida-students .m-photo img { object-position: 50% 12%; } /* her whole face stays in the tile */
 @media (min-width: 600px) and (max-width: 899px) { .us .tx-hero { padding-bottom: 57vw; } }
+
+/* ── Family photos in pieces (agents.js) ── */
+.us-fam { overflow-x: clip; }
+.us-fam picture { position: relative; display: block; }
+.us-fam .is-broken img { opacity: 0; }
+.us-tiles { position: absolute; inset: 0; pointer-events: none; }
+.us-tiles i { position: absolute; width: 25%; height: 33.3334%; background-size: 400% 300%; will-change: transform; }
+.us-tiles i:nth-child(1) { border-top-left-radius: 14px; }
+.us-tiles i:nth-child(4) { border-top-right-radius: 14px; }
+.us-tiles i:nth-child(9) { border-bottom-left-radius: 14px; }
+.us-tiles i:nth-child(12) { border-bottom-right-radius: 14px; }
