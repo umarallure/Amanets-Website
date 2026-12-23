@@ -32,11 +32,12 @@
   var HOMES = {
     developers: { path: '/developers', share: 'dash.shareTextDev' },
     'puerto-rico': { path: '/puerto-rico', share: 'dash.shareTextPr' },
+    texas: { path: '/texas', share: 'dash.shareTextTx' },
     merida: { path: '/merida', share: 'dash.shareText' }
   };
   function home() {
     var key = new URLSearchParams(location.search).get('p');
-    if (!HOMES[key]) key = { 'KS-Developers': 'developers', 'PR-SalesAgent': 'puerto-rico' }[(data && data.partner && data.partner.source) || ''];
+    if (!HOMES[key]) key = { 'KS-Developers': 'developers', 'PR-SalesAgent': 'puerto-rico', 'TX-LicensedAgent': 'texas' }[(data && data.partner && data.partner.source) || ''];
     return HOMES[key] || HOMES.merida;
   }
 

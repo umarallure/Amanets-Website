@@ -79,7 +79,7 @@
       ]
     },
     {
-      "source": "/(merida|puerto-rico)",
+      "source": "/(merida|puerto-rico|texas)",
       "headers": [
         {
           "key": "Content-Security-Policy",
@@ -124,6 +124,11 @@
       "source": "/referral",
       "destination": "/merida",
       "permanent": true
+    },
+    {
+      "source": "/san-antonio",
+      "destination": "/texas",
+      "permanent": false
     },
     {
       "source": "/salesagent",

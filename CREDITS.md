@@ -44,3 +44,15 @@ The Kosovo developers page (/developers) uses these stock photos (none show name
 | `dev-flag-*` | [Unsplash photo 1663296160098](https://images.unsplash.com/photo-1663296160098-62b9731e122c) | aboodi vesakaran |
 | `dev-hills-*` | [Unsplash photo 1597428983834](https://images.unsplash.com/photo-1597428983834-58c4ec5640fb) | Besart Ademi |
 | `dev-mountain-*` | [Unsplash photo 1605454091459](https://images.unsplash.com/photo-1605454091459-f525dbe3b035) | Besart Ademi |
+
+The San Antonio, Texas page (/texas) uses these stock photos (none show named people from the company).
+Pexels photos are under the [Pexels License](https://www.pexels.com/license/) (free for commercial use).
+
+| File | Source |
+| --- | --- |
+| `tx-hero-*` (agent placed in front of the flag) | [Pexels photo 7709228](https://www.pexels.com/photo/7709228/) and [Unsplash photo 1629299863172](https://images.unsplash.com/photo-1629299863172-9ae3156fe212) |
+| `tx-agents-*` | [Pexels photo 8867631](https://www.pexels.com/photo/8867631/) |
+| `tx-floor-*` | [Pexels photo 7709179](https://www.pexels.com/photo/7709179/) |
+| `tx-flag-*` | [Unsplash photo 1641766008615](https://images.unsplash.com/photo-1641766008615-81d04229459e) |
+| `tx-team-*` | [Pexels photo 8867382](https://www.pexels.com/photo/8867382/) |
+| `tx-sky-*` | [Unsplash photo 1609704001758](https://images.unsplash.com/photo-1609704001758-682c89a4d8b3) |
